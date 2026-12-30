@@ -1,0 +1,23 @@
+{
+  "name": "Hair Colors",
+  "description": "More hairstyles, beards and hair colors for your character, in the game's own customizer.",
+  "author": "MrKoby07",
+  "homepage": "https://github.com/Master3307/BHL-Hair-Colors",
+  "license": "MIT",
+  "updates": "https://github.com/Master3307/BHL-Hair-Colors",
+  "needs": [
+    {
+      "guid": "de.mrkoby07.bhl.library",
+      "name": "Library",
+      "link": "https://github.com/Master3307/BHL-Library"
+    }
+  ],
+  "worksWith": [
+    {
+      "guid": "de.mrkoby07.bhl.outfits",
+      "name": "NPC Outfits",
+      "link": "https://github.com/Master3307/BHL-NPC-Outfits",
+      "about": "More clothes to go with the hair."
+    }
+  ]
+}
