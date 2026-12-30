@@ -43,7 +43,9 @@ public static class Hair
             Original = 1,
             Portrait = new[]
             {
-                new Dye { HueFrom = 25, HueTo = 48, MinSaturation = .55f, MaxValue = .72f, From = new[] { .17f, .28f, .40f, .62f }, Only = new[] { new[] { .09f, .30f, .15f, .16f, .27f, .08f, .56f, .02f, .89f, .04f, .87f, .12f, .93f, .22f, .88f, .29f, .885f, .38f, .825f, .515f, .764f, .435f, .734f, .5f, .70f, .47f, .416f, .4f, .34f, .51f, .325f, .65f, .245f, .53f, .14f, .52f, .10f, .34f }, new[] { .37f, .46f, .57f, .49f, .565f, .555f, .37f, .55f }, new[] { .65f, .475f, .775f, .475f, .76f, .54f, .645f, .54f } } }
+                new Dye { HueFrom = 25, HueTo = 48, MinSaturation = .55f, MaxValue = .72f, From = new[] { .17f, .28f, .40f, .62f }, Only = new[] { new[] { .09f, .30f, .15f, .16f, .27f, .08f, .56f, .02f, .89f, .04f, .87f, .12f, .93f, .22f, .88f, .29f, .885f, .38f, .825f, .515f, .764f, .435f, .734f, .5f, .70f, .47f, .416f, .4f, .34f, .51f, .325f, .65f, .245f, .53f, .14f, .52f, .10f, .34f }, new[] { .37f, .46f, .57f, .49f, .565f, .555f, .37f, .55f }, new[] { .65f, .466f, .775f, .466f, .76f, .54f, .645f, .54f } },
+                    // The outline of the face between fringe and brow has the colour of the hair.
+                    Skip = new[] { new[] { .7435f, .419f, .7635f, .431f, .7635f, .4805f, .7435f, .4805f } } }
             },
             Head = new Dye
             {

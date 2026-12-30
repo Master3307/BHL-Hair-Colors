@@ -105,7 +105,8 @@ public class Dye
     /// <summary>Makes a texture with the same settings as another one of the same size.</summary>
     public static Texture2D Make(Color32[] pixels, Texture like)
     {
-        var texture = new Texture2D(like.width, like.height, TextureFormat.RGBA32, true)
+        // Smaller copies only if the original has them. The game's pictures don't, and with them ours look blurry next to it.
+        var texture = new Texture2D(like.width, like.height, TextureFormat.RGBA32, ((Texture2D)like).mipmapCount > 1)
         {
             filterMode = like.filterMode,
             wrapMode = like.wrapMode,

@@ -9,7 +9,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 /// <summary>Adds more hair colours for all eight hairstyles to the character customizer.</summary>
-[BepInPlugin(Guid, "BHL Hair Colors", "1.0.0")]
+[BepInPlugin(Guid, "BHL Hair Colors", "1.0.1")]
 [BepInDependency(Library.Guid)]
 public class HairPlugin : BaseUnityPlugin
 {
