@@ -9,7 +9,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 /// <summary>Adds more hair colours for all eight hairstyles to the character customizer.</summary>
-[BepInPlugin(Guid, "BHL Hair Colors", "1.0.1")]
+[BepInPlugin(Guid, "BHL Hair Colors", "1.0.2")]
 [BepInDependency(Library.Guid)]
 public class HairPlugin : BaseUnityPlugin
 {
@@ -55,7 +55,8 @@ public class HairPlugin : BaseUnityPlugin
             Library.AddHead(Guid, Id(i), Hair.StyleOf(i), fields =>
             {
                 fields.Field("headName").SetValue(fields.Field("headName").GetValue<string>() + " " + Hair.ColourName(hair));
-                Dyed(fields.Field("headModel"), hair, original => MakeHead((GameObject)original, Hair.HeadDye(hair)));
+                // Under a hat, the game takes the model with "_hat" behind its name, and stops for good if there is none.
+                Dyed(fields.Field("headModel"), hair, original => MakeHead((GameObject)original, Hair.HeadDye(hair)), "", "_hat");
                 Dyed(fields.Field("portrait"), hair, original => Dye.Paint((Texture)original, Hair.PortraitDyes(hair)));
             });
         }
@@ -67,12 +68,16 @@ public class HairPlugin : BaseUnityPlugin
         return Hair.StyleOf(hair) + " " + Hair.ColourName(hair);
     }
 
-    private static void Dyed(Traverse field, int hair, Func<Object, Object> dye)
+    private static void Dyed(Traverse field, int hair, Func<Object, Object> dye, params string[] variants)
     {
         var original = field.GetValue<string>();
         var path = Prefix + hair + "/" + original;
         field.SetValue(path);
-        Library.AddFile(Guid, path, () => dye(Resources.Load(original)));
+        foreach (var variant in variants.DefaultIfEmpty(""))
+        {
+            var ending = variant;
+            Library.AddFile(Guid, path + ending, () => dye(Resources.Load(original + ending)));
+        }
     }
 
     /// <summary>
